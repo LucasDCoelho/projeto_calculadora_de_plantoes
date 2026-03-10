@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1096876325024",
+    "project_id": "calculadora-de-plantoes",
+    "storage_bucket": "calculadora-de-plantoes.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1096876325024:android:f941595b6a11fa4c4471c5",
+        "android_client_info": {
+          "package_name": "rabbitlabs.com.br.calculadoradeplantoes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3ry5r0Gq1okyeZN9zbQ3bOjfnUbTPZCo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

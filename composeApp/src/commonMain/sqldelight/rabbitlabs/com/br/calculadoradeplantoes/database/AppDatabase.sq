@@ -1,0 +1,42 @@
+import kotlin.Boolean;
+
+CREATE TABLE WorkDayEntity (
+    date TEXT NOT NULL PRIMARY KEY,
+    type TEXT NOT NULL,
+    startTime TEXT,
+    endTime TEXT,
+    isNightShift INTEGER AS Boolean DEFAULT 0,
+    note TEXT,
+    partnerName TEXT
+);
+
+insertWorkDay:
+INSERT OR REPLACE INTO WorkDayEntity(date, type, startTime, endTime, isNightShift, note, partnerName)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+getWorkDaysInRange:
+SELECT * FROM WorkDayEntity WHERE date BETWEEN ? AND ?;
+
+deleteWorkDay:
+DELETE FROM WorkDayEntity WHERE date = ?;
+
+clearAll:
+DELETE FROM WorkDayEntity;
+
+CREATE TABLE UserConfigEntity (
+    id INTEGER PRIMARY KEY CHECK (id = 0),
+    baseSalary REAL NOT NULL,
+    hourlyRate REAL NOT NULL,
+    nightShiftBonus REAL NOT NULL,
+    overtimePercent REAL NOT NULL,
+    shiftPattern TEXT NOT NULL,
+    firstShiftDate TEXT,
+    isPremium INTEGER AS Boolean DEFAULT 0
+);
+
+getUserConfig:
+SELECT * FROM UserConfigEntity WHERE id = 0;
+
+insertUserConfig:
+INSERT OR REPLACE INTO UserConfigEntity(id, baseSalary, hourlyRate, nightShiftBonus, overtimePercent, shiftPattern, firstShiftDate, isPremium)
+VALUES (0, ?, ?, ?, ?, ?, ?, ?);
